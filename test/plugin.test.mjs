@@ -102,7 +102,7 @@ test('splitBook: head / modules / tail, every part pages under PART_LIMIT and jo
   }
   const b = splitBook(bookText());
   assert.equal(b.title, 'DSH-BENJI-CHUPIAN');
-  assert.equal(b.version, '1.0');
+  assert.equal(b.version, '1.1');
   assert.deepEqual(b.modules.map((m) => m.id), MODULES);
   for (const k of ['::STATE{@ENGINE', '::OBJECTIVE', '::BOUNDARY', '::RULE']) assert.ok(b.head.includes(k), 'head lacks ' + k);
   for (const k of ['::RUBRIC', '::FALLBACK', '::PRIORITY']) assert.ok(b.tail.includes(k), 'tail lacks ' + k);
