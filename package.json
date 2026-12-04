@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-media-timeline",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "本机出片 for DeepSeek Harness — 说一句「本机出片」加你的一句话，DSH 在你这台电脑上出一条十几秒的竖版短片：人声、字卡、字幕按说出来的词切，每个文件带着请求和判决，系列文档过门禁；你一句判词原样进记录，它按你的话提下一版，你点头才出；不要任何钥匙，不交给任何手，不发到任何平台。引擎 ilang-media-timeline（MIT）由书装进你的工作区。 Local clip for DeepSeek Harness: say “本机出片” with one sentence and DSH renders a vertical clip of a dozen seconds on your own machine, voice, cards and captions cut on the spoken words, every file carrying its request and its judgment and the series passing the gate; your verdict enters the record as typed, the next version is proposed from your words and rendered only when you nod; no key, no bot, nothing published.",
   "type": "module",
   "main": "lib/index.js",

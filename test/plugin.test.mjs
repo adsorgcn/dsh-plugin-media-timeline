@@ -13,8 +13,8 @@ const root = path.join(here, '..');
 const LIMIT = 8192;
 const PART_LIMIT = 8000;
 const MARKER = '::ILANG::v5.0::ENGINEERING_BOOK';
-/** DSH-BENJI-CHUPIAN 1.1 as the owner signed it off on 2026-12-04 (the kit's .dsh/books/benji-chupian/BOOK.md, kit v1.1.67): sha256 of the LF text. The book ships unchanged; one character off fails here. */
-const BOOK_SHA256_LF = '171a18b3acdc61b24bed3af0606f8f9f7cbdb25e101dacff619311a8dce1db21';
+/** DSH-BENJI-CHUPIAN 1.2 as the owner signed it off on 2026-12-04 (the kit's .dsh/books/benji-chupian/BOOK.md, kit v1.1.70): sha256 of the LF text. The book ships unchanged; one character off fails here. */
+const BOOK_SHA256_LF = '79ac02b92bdd33da46fe8f356cc9757039bd70d85f40180e0d89a9606d4f6826';
 const MODULES = ['M0_TOOLS', 'M1_BLUEPRINT', 'M2_RENDER', 'M3_SHOW', 'M4_VERDICT', 'M5_EVOLVE', 'M6_RECORD', 'REPORT'];
 const SHIPPED_PROSE = ['README.md', 'CHANGELOG.md', 'package.json', 'cordis.patch.yml', path.join('lib', 'index.js'), path.join('skills', SKILL_NAME, 'SKILL.md')];
 
@@ -47,7 +47,7 @@ test('module shape', () => {
   assert.equal(TOOL_NAME, 'benji_chupian_book');
 });
 
-test('the bundled book is DSH-BENJI-CHUPIAN 1.1 byte for byte: LF only, one trailing newline, the pinned sha256', () => {
+test('the bundled book is DSH-BENJI-CHUPIAN 1.2 byte for byte: LF only, one trailing newline, the pinned sha256', () => {
   const buf = fs.readFileSync(bookPath());
   assert.ok(!buf.includes(0x0d), 'the book must be LF, no CR bytes');
   const text = buf.toString('utf8');
@@ -55,7 +55,7 @@ test('the bundled book is DSH-BENJI-CHUPIAN 1.1 byte for byte: LF only, one trai
   assert.equal(sha256Lf(text), BOOK_SHA256_LF, 'the book differs from the signed-off text');
   assert.ok(text.startsWith(MARKER) && text.trimEnd().endsWith(MARKER));
   assert.match(text, /^\[ID:DSH-BENJI-CHUPIAN\]$/m);
-  assert.match(text, /^\[VERSION:1\.1\]$/m);
+  assert.match(text, /^\[VERSION:1\.2\]$/m);
   assert.equal(bookText(), text);
 });
 
@@ -102,7 +102,7 @@ test('splitBook: head / modules / tail, every part pages under PART_LIMIT and jo
   }
   const b = splitBook(bookText());
   assert.equal(b.title, 'DSH-BENJI-CHUPIAN');
-  assert.equal(b.version, '1.1');
+  assert.equal(b.version, '1.2');
   assert.deepEqual(b.modules.map((m) => m.id), MODULES);
   for (const k of ['::STATE{@ENGINE', '::OBJECTIVE', '::BOUNDARY', '::RULE']) assert.ok(b.head.includes(k), 'head lacks ' + k);
   for (const k of ['::RUBRIC', '::FALLBACK', '::PRIORITY']) assert.ok(b.tail.includes(k), 'tail lacks ' + k);
@@ -143,7 +143,7 @@ test('benji_chupian_book: toc by default, every part on request, the pages reass
   const tool = toolDefinition();
   assert.equal(tool.name, TOOL_NAME);
   const t = (await tool.execute({}, {})).content[0].text;
-  for (const id of ['DSH-BENJI-CHUPIAN', '版本 1.1', 'head', 'tail', '插件里带的', '不联网', ...MODULES]) assert.ok(t.includes(id), 'toc lacks ' + id);
+  for (const id of ['DSH-BENJI-CHUPIAN', '版本 1.2', 'head', 'tail', '插件里带的', '不联网', ...MODULES]) assert.ok(t.includes(id), 'toc lacks ' + id);
   assert.ok(t.length < LIMIT);
   const got = [];
   for (const which of ['head', ...MODULES, 'tail']) {
