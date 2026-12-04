@@ -1,5 +1,9 @@
 # 更新记录（每次发包同时打 tag 出 GitHub Release）
 
+## 0.1.1（2026-12-04）
+
+- 随带的书升到 DSH-BENJI-CHUPIAN 1.1（与工具包 v1.1.67 里的那本同哈希）：引擎 ilang-media-timeline 0.2.0，环境里有腾讯云或 OpenAI 的钥匙时自动先用那家并写进记录，没钥匙照旧 edge-tts；钥匙只读环境变量。技能的进度段与 README 的「声音」一节跟上。
+
 ## 0.1.0（2026-12-04）
 
 - 第一版。一个技能 `benji-chupian`（口令「本机出片」加一句话）和一个取书工具 `benji_chupian_book`；工程书 DSH-BENJI-CHUPIAN 1.0 随包带着（与工具包 v1.1.65 里的那本同哈希），按 toc、head、各模块、tail 分页取，不联网、不带钥匙。

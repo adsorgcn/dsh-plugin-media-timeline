@@ -13,8 +13,8 @@ const root = path.join(here, '..');
 const LIMIT = 8192;
 const PART_LIMIT = 8000;
 const MARKER = '::ILANG::v5.0::ENGINEERING_BOOK';
-/** DSH-BENJI-CHUPIAN 1.0 as the owner signed it off on 2026-12-04 (the kit's .dsh/books/benji-chupian/BOOK.md): sha256 of the LF text. The book ships unchanged; one character off fails here. */
-const BOOK_SHA256_LF = 'bc8e7e4678f4285d5095261718b8e0b6c99bb1f781f9e43134ceed61b46a8af9';
+/** DSH-BENJI-CHUPIAN 1.1 as the owner signed it off on 2026-12-04 (the kit's .dsh/books/benji-chupian/BOOK.md, kit v1.1.67): sha256 of the LF text. The book ships unchanged; one character off fails here. */
+const BOOK_SHA256_LF = '171a18b3acdc61b24bed3af0606f8f9f7cbdb25e101dacff619311a8dce1db21';
 const MODULES = ['M0_TOOLS', 'M1_BLUEPRINT', 'M2_RENDER', 'M3_SHOW', 'M4_VERDICT', 'M5_EVOLVE', 'M6_RECORD', 'REPORT'];
 const SHIPPED_PROSE = ['README.md', 'CHANGELOG.md', 'package.json', 'cordis.patch.yml', path.join('lib', 'index.js'), path.join('skills', SKILL_NAME, 'SKILL.md')];
 
@@ -47,7 +47,7 @@ test('module shape', () => {
   assert.equal(TOOL_NAME, 'benji_chupian_book');
 });
 
-test('the bundled book is DSH-BENJI-CHUPIAN 1.0 byte for byte: LF only, one trailing newline, the pinned sha256', () => {
+test('the bundled book is DSH-BENJI-CHUPIAN 1.1 byte for byte: LF only, one trailing newline, the pinned sha256', () => {
   const buf = fs.readFileSync(bookPath());
   assert.ok(!buf.includes(0x0d), 'the book must be LF, no CR bytes');
   const text = buf.toString('utf8');
@@ -55,7 +55,7 @@ test('the bundled book is DSH-BENJI-CHUPIAN 1.0 byte for byte: LF only, one trai
   assert.equal(sha256Lf(text), BOOK_SHA256_LF, 'the book differs from the signed-off text');
   assert.ok(text.startsWith(MARKER) && text.trimEnd().endsWith(MARKER));
   assert.match(text, /^\[ID:DSH-BENJI-CHUPIAN\]$/m);
-  assert.match(text, /^\[VERSION:1\.0\]$/m);
+  assert.match(text, /^\[VERSION:1\.1\]$/m);
   assert.equal(bookText(), text);
 });
 
@@ -143,7 +143,7 @@ test('benji_chupian_book: toc by default, every part on request, the pages reass
   const tool = toolDefinition();
   assert.equal(tool.name, TOOL_NAME);
   const t = (await tool.execute({}, {})).content[0].text;
-  for (const id of ['DSH-BENJI-CHUPIAN', '版本 1.0', 'head', 'tail', '插件里带的', '不联网', ...MODULES]) assert.ok(t.includes(id), 'toc lacks ' + id);
+  for (const id of ['DSH-BENJI-CHUPIAN', '版本 1.1', 'head', 'tail', '插件里带的', '不联网', ...MODULES]) assert.ok(t.includes(id), 'toc lacks ' + id);
   assert.ok(t.length < LIMIT);
   const got = [];
   for (const which of ['head', ...MODULES, 'tail']) {
