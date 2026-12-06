@@ -30,7 +30,10 @@
     "ilang-media-timeline"
   ],
   "license": "MIT",
-  "author": "adsorgcn",
+  "author": {
+    "name": "iLang Inc.",
+    "url": "https://ilang.ai"
+  },
   "homepage": "https://dsh.ilang.guide/",
   "repository": {
     "type": "git",
