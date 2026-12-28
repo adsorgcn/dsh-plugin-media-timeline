@@ -8,7 +8,7 @@ iLang DSH 工具包的官方插件，也能单独用。装上以后，对你的 
 
 ## 怎么装
 
-最短的路：装好 DeepSeek Harness（0.2.1-rc.5 及以上的 0.2.x），侧栏「插件」→「添加插件」填 `dsh-plugin-media-timeline`，装好说一句「本机出片」加你的一句话。命令行：`dsh plugin --profile desktop add dsh-plugin-media-timeline`。
+最短的路：装好 DeepSeek Harness（0.2.1-rc.5 及以上），侧栏「插件」→「添加插件」填 `dsh-plugin-media-timeline`，装好说一句「本机出片」加你的一句话。命令行：`dsh plugin --profile desktop add dsh-plugin-media-timeline`。
 
 第一次用，它会先看引擎在不在：Python 3.12 以上、ffmpeg 和 ffprobe、引擎 ilang-media-timeline。缺什么它问你一句，你点头它装，只走官方源。字卡用 HTML 排要装 Playwright 的 Chromium，不装就用 Pillow 画，两种都合格，记录里写用的哪个。
 
